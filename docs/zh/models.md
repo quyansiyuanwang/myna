@@ -72,7 +72,7 @@ Myna 按**协议**而不是厂商来组织配置，共支持四种：
 
 - `view_image` 会把本地图片缩放为最长边 1568 px 的 JPEG，并作为 `ImageContent` 随工具结果发送；
 - `screenshot` 仍然只返回路径与屏幕元数据，是否把截图发给模型由后续 `view_image` 决定；
-- OpenAI Chat Completions 的 `tool` 消息不能带图片，pi-ai-swift 0.1.7 会追加一条紧随其后的 user 图片消息；Anthropic / OpenAI Responses / Google 则直接在工具结果里带图。
+- OpenAI Chat Completions 的 `tool` 消息不能带图片。pi-ai-swift 0.1.8 会先发送同一批次的全部 tool 结果，再把其中的图片合并为一条后续 user 多模态消息，确保每个 `tool_call_id` 都在下一条非 tool 消息前得到响应；Anthropic / OpenAI Responses / Google 则直接在工具结果里带图。
 
 未开启时 `view_image` 只返回路径与尺寸，不会把图片发给不支持视觉的端点；读屏请改用 `read_screen` 的本地 OCR。该开关只改变模态声明，端点是否真的支持视觉仍以供应商为准。
 

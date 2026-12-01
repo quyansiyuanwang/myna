@@ -1,13 +1,13 @@
 {
-  "originHash" : "3006e9600540ce954dd9bc29bdbd04e608aae125647c03ce43990e3ad5ae3109",
+  "originHash" : "b4056990a9981132698d2a83117c20ece087dd1e2d5e2c61b59a4eb67c5a1414",
   "pins" : [
     {
       "identity" : "pi-agent-swift",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/quyansiyuanwang/pi-agent-swift.git",
       "state" : {
-        "revision" : "00d863843e6cec307907f070778dc4c24f4b8d99",
-        "version" : "0.1.6"
+        "revision" : "2bda86b399ede93f3717d1d5635a93a8b4c857f8",
+        "version" : "0.1.7"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/quyansiyuanwang/pi-ai-swift.git",
       "state" : {
-        "revision" : "e7c7289cde09d504c4687520b2663b1dc21211b6",
-        "version" : "0.1.7"
+        "revision" : "31a43e4cd56bac8687af2a4a713ed692964f5df4",
+        "version" : "0.1.8"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/quyansiyuanwang/pi-kit-swift.git",
       "state" : {
-        "revision" : "00fdefb8031f102144fb299ec5b95874b29d5c45",
-        "version" : "0.1.9"
+        "revision" : "0827204f852a5bcb7e0d7d0d70f005d5f3290d3c",
+        "version" : "0.1.10"
       }
     }
   ],

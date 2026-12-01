@@ -112,7 +112,7 @@ See [Build and install](#build-and-install) below.
 - An API key for the provider you point it at
 
 The agent runtime is compiled into the binary from the `pi-kit-swift` Swift
-package (pinned to `0.1.7`), which re-exports `PiAI` and `PiAgentCore`. Node.js
+package (pinned to `0.1.10`), which re-exports `PiAI` and `PiAgentCore`. Node.js
 is **not** required, at build time or at runtime.
 
 ## Build and install
@@ -746,9 +746,9 @@ Myna/
 ### Runtime dependencies
 
 The `PiKit` product is pulled from the published package
-`https://github.com/quyansiyuanwang/pi-kit-swift.git` (pinned to `0.1.9` in
-`Package.swift`); it in turn depends on `pi-ai-swift` 0.1.7 and
-`pi-agent-swift` 0.1.6.
+`https://github.com/quyansiyuanwang/pi-kit-swift.git` (pinned to `0.1.10` in
+`Package.swift`); it in turn depends on `pi-ai-swift` 0.1.8 and
+`pi-agent-swift` 0.1.7.
 Everything is compiled into the `Myna` executable, so the built app is
 self-contained. It spawns no Node process unless you configure an MCP server
 that uses one ([docs/MCP.md](docs/MCP.md)).

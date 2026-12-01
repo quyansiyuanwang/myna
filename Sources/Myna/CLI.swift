@@ -629,6 +629,52 @@ enum CLI {
                 expect(encoded.mime == "image/jpeg", "编码为 JPEG")
                 expect(Data(base64Encoded: encoded.base64) != nil, "base64 可解码")
                 expect(encoded.bytes > 0, "图片字节数大于 0")
+
+                // OpenAI Chat Completions 要求同一批 tool_calls 的 tool 消息全部
+                // 先返回，图片只能随后合并为一条 user 消息。并行 view_image 的
+                // 回归场景是 assistant → tool → tool → user。
+                let imageBlock = ImageContent(data: encoded.base64, mimeType: encoded.mime)
+                var model = PackageRuntime.makeModel(SettingsStore.shared.settings)
+                model.input = [.text, .image]
+                let request = ChatContext(messages: [
+                    .assistant(AssistantMessage(
+                        content: [
+                            .toolCall(ToolCall(id: "call_1", name: "view_image")),
+                            .toolCall(ToolCall(id: "call_2", name: "view_image")),
+                        ],
+                        stopReason: .toolUse,
+                        timestamp: 0
+                    )),
+                    .toolResult(ToolResultMessage(
+                        toolCallId: "call_1", toolName: "view_image",
+                        content: [.text(TextContent(text: "first")), .image(imageBlock)],
+                        timestamp: 1
+                    )),
+                    .toolResult(ToolResultMessage(
+                        toolCallId: "call_2", toolName: "view_image",
+                        content: [.text(TextContent(text: "second")), .image(imageBlock)],
+                        timestamp: 2
+                    )),
+                ])
+                let body = OpenAIRequestBuilder.makeBody(
+                    model: model,
+                    context: request,
+                    options: ChatOptions(apiKey: "self-check")
+                )
+                let requestMessages = body["messages"].arrayValue ?? []
+                let roles = requestMessages.map { $0["role"].stringValue }
+                expect(roles == ["assistant", "tool", "tool", "user"],
+                       "并行 view_image 先返回全部 tool 消息")
+                let firstID: JSONValue = requestMessages[1]["tool_call_id"]
+                let secondID: JSONValue = requestMessages[2]["tool_call_id"]
+                expect(firstID == .string("call_1") && secondID == .string("call_2"),
+                       "并行 view_image 的 tool_call_id 保持完整")
+                let imageParts = requestMessages[3]["content"].arrayValue ?? []
+                let imageCount = imageParts.reduce(into: 0) { count, part in
+                    let type: JSONValue = part["type"]
+                    if type == .string("image_url") { count += 1 }
+                }
+                expect(imageCount == 2, "并行 view_image 合并为一条 user 图片消息")
             } else {
                 fail.append("图片编码失败")
             }
